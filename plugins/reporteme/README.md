@@ -12,8 +12,9 @@ MCP `https://mcp.reporte.me/mcp` com login OAuth.
   os agentes do quadro rodam etapa a etapa.
 - Planeja um projeto no Ágil a partir da conversa: OKRs, squads, sprints, feriados de cada cidade e
   tarefas estimadas e alocadas, gravados só depois do seu OK.
-- Com as permissões escolhidas no login, cria quadros, listas e tarefas, edita formulários e
-  escreve em notas. Toda ação que apaga ou sobrescreve mostra uma prévia e pede a sua confirmação.
+- Com as permissões escolhidas no login, cria quadros, listas e tarefas, edita formulários,
+  escreve em notas e monta o site da organização (blocos do editor do site e publicação). Toda
+  ação que apaga, sobrescreve ou publica mostra uma prévia e pede a sua confirmação.
 
 ## Como usar
 

@@ -13,6 +13,22 @@ repositório em que você está trabalhando:
 O agente lê a tarefa (descrição, print, URL, caminho e trecho de HTML capturados), corrige no seu
 projeto, move a tarefa no quadro e registra o que fez no checklist.
 
+<!-- tools: execucao -->
+| Tool | O que faz | Permissão |
+|---|---|---|
+| `resolve_code` | Resolver código | Ler tarefas e histórias |
+| `get_task` | Ler tarefa | Ler tarefas e histórias |
+| `get_story` | Ler história | Ler tarefas e histórias |
+| `search_tasks` | Buscar tarefas | Ler tarefas e histórias |
+| `get_task_attachment` | Ver anexo | Ler anexos |
+| `start_task` | Iniciar tarefa | Executar tarefas |
+| `set_task_checklist` | Atualizar checklist | Executar tarefas |
+| `finish_task` | Concluir tarefa | Executar tarefas |
+| `cancel_task` | Cancelar execução | Executar tarefas |
+| `queue_story_tasks` | Enfileirar tarefas da história | Executar tarefas |
+| `finish_story_run` | Concluir história | Executar tarefas |
+<!-- /tools -->
+
 ## Fluxos de agentes
 
 Um fluxo é montado na aba **Fluxo** do quadro: um gatilho manual escolhe as tarefas (por status,
@@ -31,6 +47,21 @@ O `/reporteme:run <código do fluxo>` mostra o plano e pede uma aprovação. Dep
 
 Cada agente comenta com o próprio nome, e a execução aparece ao vivo na aba Fluxo do quadro.
 
+<!-- tools: fluxos -->
+| Tool | O que faz | Permissão |
+|---|---|---|
+| `get_workflow_plan` | Ler plano do fluxo | Ler tarefas e histórias |
+| `start_workflow_run` | Iniciar execução do fluxo | Executar tarefas |
+| `start_agent_step` | Abrir etapa do agente | Executar tarefas |
+| `get_agent_skill` | Ler skill do agente | Ler tarefas e histórias |
+| `add_task_comment` | Comentar como agente | Executar tarefas |
+| `apply_task_tag` | Aplicar tag existente | Executar tarefas |
+| `finish_agent_step` | Fechar etapa do agente | Executar tarefas |
+| `apply_workflow_action` | Aplicar ação do quadro | Executar tarefas |
+| `finish_workflow_task` | Fechar tarefa no fluxo | Executar tarefas |
+| `finish_workflow_run` | Fechar execução do fluxo | Executar tarefas |
+<!-- /tools -->
+
 ## Planejar pelo agente
 
 Com a permissão **Criar e editar tarefas e quadros**, o agente também monta o trabalho no
@@ -41,16 +72,19 @@ Crie no projeto RPM um quadro "Lançamento" com as tarefas do arquivo plano.md,
 com prazo, estimativa e dependências.
 ```
 
-| Tool | O que faz |
-|---|---|
-| `list_projects` | Lista projetos, quadros e listas do alcance da conexão |
-| `create_board` · `update_board` | Cria o quadro (a história) e altera título e data de início |
-| `create_list` | Cria uma lista (coluna) no quadro |
-| `create_task` | Cria a tarefa com descrição, início, prazo, estimativa, etiquetas, checklist e dependências |
-| `update_task` | Altera título, datas, estimativa, lista ou status, etiquetas (põe e tira), você como responsável, dependências e o agente vinculado |
-| `list_agents` | Lista os agentes que podem ser vinculados a uma tarefa |
-| `get_day_summary` | O que você tem para hoje: atrasadas, de hoje, em revisão e da semana |
-| `get_workspace` | Em qual espaço a conexão está, quem é o dono e o que ela pode fazer |
+<!-- tools: planejamento -->
+| Tool | O que faz | Permissão |
+|---|---|---|
+| `get_workspace` | Espaço do token | — |
+| `list_projects` | Listar projetos, quadros e listas | Ler tarefas e histórias |
+| `create_board` | Criar quadro | Criar e editar tarefas e quadros |
+| `update_board` | Editar quadro | Criar e editar tarefas e quadros |
+| `create_list` | Criar lista | Criar e editar tarefas e quadros |
+| `create_task` | Criar tarefa | Criar e editar tarefas e quadros |
+| `update_task` | Editar tarefa | Criar e editar tarefas e quadros |
+| `list_agents` | Listar agentes | Ler tarefas e histórias ou Criar e editar tarefas e quadros |
+| `get_day_summary` | Resumo do dia | Ler tarefas e histórias ou Criar e editar tarefas e quadros |
+<!-- /tools -->
 
 - Criar é idempotente pelo título: repetir o pedido devolve o item que já existe, sem duplicar.
 - Ao executar uma tarefa, a descrição é sua: o agente registra o resto no checklist.
@@ -68,38 +102,80 @@ especialidade, só na conversa), sugere os feriados de cada cidade para você co
 épicos, squads, sprints, histórias e tarefas estimadas e alocadas. Nada é gravado antes do seu OK; no
 fim ela confere cada sprint com `get_sprint_plan` ("vai dar tempo?").
 
-| Tool | O que faz |
-|---|---|
-| `get_agile_overview` · `list_sprints` · `list_objectives` · `list_absences` | Retrato do Ágil: squads e membros, quarters, épicos, sprints, OKRs, feriados e ausências |
-| `list_people` | Pessoas do espaço (id e nome) para membro e responsável |
-| `create_quarter` · `create_squad` · `set_squad_member` · `create_sprint` · `create_epic` · `create_objective` | Cadastros do planejamento, idempotentes pelo nome ou código |
-| `add_absences` · `remove_absence` | Feriados e ausências em lote; remover pede confirmação |
-| `plan_stories` · `assign_task` | Histórias na sprint, no épico e na squad; quem executa cada tarefa |
-| `get_sprint_plan` | Veredito da sprint, ocupação por pessoa e tarefas sem quem execute |
-| `update_quarter` · `update_squad` · `update_sprint` · `update_epic` · `update_objective` · `update_key_result` | Corrige o que já foi criado (só os campos enviados) |
-| `remove_squad_member` · `add_key_result_checkin` · `open_sprint` · `close_sprint` | Tira membro, mede OKR, abre e fecha sprint (remover e fechar pedem confirmação) |
-| `list_story_statuses` · `create_story_status` · `update_story_status` · `reorder_story_statuses` · `set_story_status` · `reopen_story` | Fluxo de status da história e o move das histórias nele (reabrir pede confirmação) |
-| `cancel_sprint` · `archive_agile_item` · `restore_agile_item` · `delete_agile_item` | Com **Arquivar e excluir no Ágil**: cancelar sprint, arquivar, restaurar e excluir de vez (só restaurar dispensa confirmação) |
-| `update_list` · `archive_list` · `archive_board` | Renomeia lista; manda lista ou história para a Lixeira (com **Editar descrição e excluir tarefas**, confirmado) |
+<!-- tools: agil -->
+| Tool | O que faz | Permissão |
+|---|---|---|
+| `get_agile_overview` | Retrato do Ágil | Ler o Ágil |
+| `list_sprints` | Listar sprints | Ler o Ágil |
+| `list_people` | Pessoas do espaço | Ler o Ágil |
+| `list_objectives` | OKRs do quarter | Ler o Ágil |
+| `list_absences` | Feriados e ausências | Ler o Ágil |
+| `get_sprint_plan` | Vai dar tempo? (plano da sprint) | Ler o Ágil |
+| `create_quarter` | Criar quarter | Planejar no Ágil |
+| `create_squad` | Criar squad | Planejar no Ágil |
+| `set_squad_member` | Definir membro da squad | Planejar no Ágil |
+| `create_sprint` | Criar sprint | Planejar no Ágil |
+| `create_epic` | Criar épico | Planejar no Ágil |
+| `create_objective` | Criar OKR | Planejar no Ágil |
+| `add_absences` | Lançar feriados e ausências | Planejar no Ágil |
+| `remove_absence` | Remover ausência (pede confirmação) | Planejar no Ágil |
+| `plan_stories` | Planejar histórias | Planejar no Ágil |
+| `assign_task` | Definir responsáveis da tarefa | Planejar no Ágil ou Criar e editar tarefas e quadros |
+| `update_quarter` | Editar quarter | Planejar no Ágil |
+| `update_squad` | Editar squad | Planejar no Ágil |
+| `remove_squad_member` | Remover membro da squad (pede confirmação) | Planejar no Ágil |
+| `update_sprint` | Editar sprint | Planejar no Ágil |
+| `update_epic` | Editar épico | Planejar no Ágil |
+| `update_objective` | Editar objetivo | Planejar no Ágil |
+| `update_key_result` | Editar resultado-chave | Planejar no Ágil |
+| `add_key_result_checkin` | Registrar medição do resultado-chave | Planejar no Ágil |
+| `open_sprint` | Abrir sprint | Planejar no Ágil |
+| `close_sprint` | Fechar sprint (pede confirmação) | Planejar no Ágil |
+| `cancel_sprint` | Cancelar sprint (pede confirmação) | Arquivar e excluir no Ágil |
+| `archive_agile_item` | Arquivar no Ágil (pede confirmação) | Arquivar e excluir no Ágil |
+| `restore_agile_item` | Restaurar no Ágil | Arquivar e excluir no Ágil |
+| `delete_agile_item` | Excluir de vez no Ágil (pede confirmação) | Arquivar e excluir no Ágil |
+| `list_story_statuses` | Fluxo da história | Ler o Ágil |
+| `create_story_status` | Criar status da história | Planejar no Ágil |
+| `update_story_status` | Editar status da história | Planejar no Ágil |
+| `reorder_story_statuses` | Ordenar o fluxo da história | Planejar no Ágil |
+| `set_story_status` | Mover histórias no fluxo | Planejar no Ágil |
+| `reopen_story` | Reabrir história (pede confirmação) | Planejar no Ágil |
+| `list_story_resources` | Recursos da história | Ler o Ágil |
+| `set_story_resource` | Definir recurso da história | Planejar no Ágil |
+| `remove_story_resource` | Remover recurso da história (pede confirmação) | Planejar no Ágil |
+<!-- /tools -->
 
 ## Editar descrição, excluir e formulários
 
 Permissões à parte, também desmarcadas no login: **Editar descrição e excluir tarefas**,
 **Ler formulários**, **Editar formulários** e **Respostas de formulários**.
 
-| Tool | O que faz |
-|---|---|
-| `update_description` | Reescreve a descrição de uma tarefa ou história |
-| `update_checklist_item` · `remove_checklist_item` | Renomeia e remove itens do checklist da tarefa |
-| `archive_task` · `restore_task` | Exclui mandando para a Lixeira (volta pela Lixeira, pelo filtro "Mostrar na lixeira" ou por `restore_task`) |
-| `list_forms` · `get_form` | Lista todos os formulários, com o código e onde cada um está (projeto ou avulso), e lê os campos de um (pelo id ou pelo código) |
-| `list_form_responses` | Lê as respostas de um formulário, em páginas, com filtro por período e aprovação (quem criou o formulário, quem edita as respostas e administradores) |
-| `create_form_response` · `update_form_response` · `delete_form_response` | Cria, edita e exclui respostas (só quem está na lista de editores das respostas) |
-| `create_form` | Cria o formulário com os campos e devolve o link para responder; você escolhe onde: num projeto, num quadro (as respostas viram tarefa na lista escolhida), avulso ou num projeto novo |
-| `update_form` | Muda nome e descrição do formulário |
-| `add_form_fields` · `update_form_field` · `remove_form_field` | Cria, edita, reordena e remove campos |
-| `send_form_email` | Envia o link do formulário por e-mail |
-| `archive_form` | Exclui o formulário mandando para a Lixeira (volta pela Lixeira) |
+<!-- tools: tarefas formularios -->
+| Tool | O que faz | Permissão |
+|---|---|---|
+| `update_description` | Reescrever descrição (pede confirmação) | Editar descrição e excluir tarefas |
+| `update_checklist_item` | Renomear item do checklist | Executar tarefas |
+| `remove_checklist_item` | Remover item do checklist (pede confirmação) | Editar descrição e excluir tarefas |
+| `archive_task` | Excluir (arquivar) tarefa (pede confirmação) | Editar descrição e excluir tarefas |
+| `restore_task` | Restaurar tarefa | Editar descrição e excluir tarefas |
+| `update_list` | Editar lista | Criar e editar tarefas e quadros |
+| `archive_list` | Excluir (arquivar) lista (pede confirmação) | Editar descrição e excluir tarefas |
+| `archive_board` | Excluir (arquivar) história (pede confirmação) | Editar descrição e excluir tarefas |
+| `list_forms` | Listar formulários | Ler formulários ou Editar formulários |
+| `get_form` | Ler formulário | Ler formulários ou Editar formulários |
+| `list_form_responses` | Ler respostas do formulário | Respostas de formulários |
+| `create_form_response` | Criar resposta do formulário | Respostas de formulários |
+| `update_form_response` | Editar resposta do formulário | Respostas de formulários |
+| `delete_form_response` | Excluir resposta do formulário (pede confirmação) | Respostas de formulários |
+| `create_form` | Criar formulário | Editar formulários |
+| `archive_form` | Excluir (arquivar) formulário (pede confirmação) | Editar formulários |
+| `send_form_email` | Enviar formulário por e-mail (pede confirmação) | Editar formulários |
+| `update_form` | Editar formulário | Editar formulários |
+| `add_form_fields` | Criar campos | Editar formulários |
+| `update_form_field` | Editar campo | Editar formulários |
+| `remove_form_field` | Remover campo (pede confirmação) | Editar formulários |
+<!-- /tools -->
 
 - Reescrever descrição, excluir tarefa, remover item do checklist, remover campo, excluir formulário, excluir resposta e enviar formulário por e-mail **pedem a sua confirmação**: o agente
   mostra a prévia e só aplica depois que você aprova.
@@ -111,11 +187,16 @@ Permissões à parte, também desmarcadas no login: **Editar descrição e exclu
 Permissão à parte, desmarcada no login: **Criar e editar agentes** (só proprietários e
 administradores do espaço).
 
-| Tool | O que faz |
-|---|---|
-| `create_agent` · `update_agent` | Cria o agente (nome, cargo, descrição, perfil e instruções) e altera os campos enviados |
-| `add_agent_skill` · `update_agent_skill` · `remove_agent_skill` | Cuida das skills no formato SKILL.md; cada mudança grava uma versão nova do agente |
-| `delete_agent` | Exclui o agente; a prévia diz quantas tarefas ficam sem agente |
+<!-- tools: agentes -->
+| Tool | O que faz | Permissão |
+|---|---|---|
+| `create_agent` | Criar agente | Criar e editar agentes |
+| `update_agent` | Editar agente | Criar e editar agentes |
+| `add_agent_skill` | Adicionar skill ao agente | Criar e editar agentes |
+| `update_agent_skill` | Editar skill do agente | Criar e editar agentes |
+| `remove_agent_skill` | Remover skill do agente (pede confirmação) | Criar e editar agentes |
+| `delete_agent` | Excluir agente (pede confirmação) | Criar e editar agentes |
+<!-- /tools -->
 
 - Remover skill e excluir agente **pedem a sua confirmação**.
 - Agentes do Reporte.me são só leitura: para personalizar, use **Duplicar** no Reporte.me.
@@ -132,21 +213,58 @@ refinamento da tarefa) vem com o conteúdo quando a conexão tem **Ler páginas,
 Permissões à parte, desmarcadas no login: **Ler páginas, notas e cursos**, **Criar e editar
 páginas, notas e cursos** e **Ler arquivos**. Contas usam as permissões de tarefa.
 
-| Tool | O que faz |
-|---|---|
-| `list_pages` · `get_page` | Lista as páginas de qualquer tipo e lê uma (nota com o conteúdo) |
-| `create_page` · `update_page` | Cria página de qualquer tipo (nota, projeto, formulário, arquivos, favoritos, contas, curso, seção) e renomeia ou move |
-| `append_note` · `replace_note` | Acrescenta ao fim da nota; substitui o conteúdo inteiro (pede confirmação) |
-| `archive_page` | Manda a página para a Lixeira |
-| `get_course` · `update_course` | Lê o curso com módulos e aulas e muda descrição e status |
-| `create_course_module` · `update_course_module` · `archive_course_module` | Cria, renomeia e manda módulos para a Lixeira |
-| `create_lesson` · `update_lesson` · `replace_lesson_text` · `archive_lesson` | Cria, edita título e módulo, troca o texto e manda aulas para a Lixeira (vídeo e arquivo ficam no Reporte.me) |
-| `list_bookmarks` · `create_bookmark` · `update_bookmark` · `archive_bookmark` | Links das páginas de favoritos |
-| `list_files` | Pastas e arquivos (nome, tipo, tamanho), sem baixar |
-| `list_bills` · `create_bill` · `update_bill` · `set_bill_status` · `archive_bill` | Contas do mês com totais, conta avulsa ou recorrente e o status de cada mês |
+<!-- tools: paginas cursos favoritos arquivos contas -->
+| Tool | O que faz | Permissão |
+|---|---|---|
+| `list_pages` | Listar páginas | Ler páginas, notas e cursos |
+| `get_page` | Ler página | Ler páginas, notas e cursos |
+| `create_page` | Criar página | Criar e editar páginas, notas e cursos |
+| `update_page` | Renomear ou mover página | Criar e editar páginas, notas e cursos |
+| `append_note` | Acrescentar à nota | Criar e editar páginas, notas e cursos |
+| `replace_note` | Substituir o conteúdo da nota (pede confirmação) | Criar e editar páginas, notas e cursos |
+| `archive_page` | Mandar página para a Lixeira (pede confirmação) | Criar e editar páginas, notas e cursos |
+| `get_course` | Ler curso | Ler páginas, notas e cursos |
+| `update_course` | Editar curso | Criar e editar páginas, notas e cursos |
+| `create_course_module` | Criar módulo do curso | Criar e editar páginas, notas e cursos |
+| `update_course_module` | Renomear módulo do curso | Criar e editar páginas, notas e cursos |
+| `archive_course_module` | Mandar módulo para a Lixeira (pede confirmação) | Criar e editar páginas, notas e cursos |
+| `create_lesson` | Criar aula | Criar e editar páginas, notas e cursos |
+| `update_lesson` | Editar aula | Criar e editar páginas, notas e cursos |
+| `replace_lesson_text` | Substituir o texto da aula (pede confirmação) | Criar e editar páginas, notas e cursos |
+| `archive_lesson` | Mandar aula para a Lixeira (pede confirmação) | Criar e editar páginas, notas e cursos |
+| `list_bookmarks` | Listar favoritos | Ler páginas, notas e cursos |
+| `create_bookmark` | Criar favorito | Criar e editar páginas, notas e cursos |
+| `update_bookmark` | Editar favorito | Criar e editar páginas, notas e cursos |
+| `archive_bookmark` | Mandar favorito para a Lixeira (pede confirmação) | Criar e editar páginas, notas e cursos |
+| `list_files` | Listar arquivos | Ler arquivos |
+| `list_bills` | Listar contas do mês | Ler tarefas e histórias |
+| `create_bill` | Criar conta | Criar e editar tarefas e quadros |
+| `update_bill` | Editar conta | Criar e editar tarefas e quadros |
+| `set_bill_status` | Marcar mês da conta | Criar e editar tarefas e quadros |
+| `archive_bill` | Mandar conta para a Lixeira (pede confirmação) | Criar e editar tarefas e quadros |
+<!-- /tools -->
 
 - Substituir o conteúdo de uma nota ou o texto de uma aula e mandar qualquer item para a Lixeira
   **pedem a sua confirmação**. O conteúdo anterior fica na auditoria.
+
+## Site
+
+Permissões à parte, desmarcadas no login e só para proprietários e administradores: **Ler o site** e
+**Editar e publicar o site**. O agente edita os blocos do editor do site da organização; imagens
+você envia pelo editor.
+
+<!-- tools: site -->
+| Tool | O que faz | Permissão |
+|---|---|---|
+| `get_site` | Ler o site | Ler o site |
+| `list_site_block_types` | Catálogo de blocos do site | Ler o site |
+| `add_site_block` | Adicionar bloco ao site | Editar e publicar o site |
+| `update_site_blocks` | Editar blocos do site (pede confirmação) | Editar e publicar o site |
+| `remove_site_block` | Remover bloco do site (pede confirmação) | Editar e publicar o site |
+| `publish_site` | Publicar o site (pede confirmação) | Editar e publicar o site |
+<!-- /tools -->
+
+- Editar vários blocos de uma vez, remover bloco e publicar **pedem a sua confirmação**.
 
 ## Instalação
 

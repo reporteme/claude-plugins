@@ -2,6 +2,19 @@
 
 Mudanças de `@reporte.me/claude-plugin` (`apps/rpm-fed-claude-plugin`). Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versão [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.0.2] - 2026-12-10
+
+### Alterado
+
+- Plugin `reporteme`: de `2.0.1` para `2.0.2`, versão reenviada ao diretório de plugins da Claude, que recusou a submissão de 8 de nov. pelo hook do tipo command que rodava `scripts/report-usage.mjs` (removido na 2.0.0). A versão não tem hook, script nem comando que execute arquivo.
+- README: as tabelas de tools são geradas do catálogo do servidor MCP (uma linha por tool, com a permissão e a marca de confirmação) e passam a cobrir todas, inclusive execução, fluxos e site. O `tools:` do subagente `reviewer` também é gerado.
+
+## [2.0.1] - 2026-11-26
+
+### Alterado
+
+- README do plugin `reporteme`: cita a edição do site da organização (blocos do editor do site e publicação), que chegou ao servidor MCP 0.9.0.
+
 ## [2.0.0] - 2026-11-08
 
 ### Removido
