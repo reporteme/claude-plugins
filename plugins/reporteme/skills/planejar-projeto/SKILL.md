@@ -17,6 +17,7 @@ Você vai montar um projeto no Reporte.me com o usuário, do objetivo até as ta
 - Os números de foco e de ajuste por senioridade abaixo são SUGESTÕES: mostre e deixe o usuário trocar.
 
 ## 0. Preparação
+- list_spaces: com mais de um espaço no login, pergunte em qual montar o projeto e passe space em todas as chamadas.
 - get_workspace: confirme o espaço e as permissões. Precisa de "Planejar no Ágil" e "Criar e editar tarefas e quadros"; sem elas, peça para reconectar o conector marcando essas permissões e pare.
 - get_agile_overview: o que já existe (squads, membros, quarters, épicos) é reaproveitado, nunca duplicado.
 - list_projects: escolha com o usuário o projeto (de preferência Projeto Ágil) onde as histórias vão morar.

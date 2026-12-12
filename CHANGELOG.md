@@ -2,6 +2,18 @@
 
 Mudanças de `@reporte.me/claude-plugin` (`apps/rpm-fed-claude-plugin`). Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versão [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.1.0] - 2026-12-11
+
+### Adicionado
+
+- Comando `/reporteme:org [nome]`: lista os espaços do login e escolhe o da conversa, sem entrar de novo.
+- `/reporteme:run` com vários espaços no login: acha o código no espaço certo, pergunta quando ele existe em mais de um e passa o `space` em todas as chamadas, inclusive aos subagentes `executor` e `reviewer`. Precisa do servidor MCP 0.10.0.
+- Skill `planejar-projeto`: pergunta o espaço quando o login tem mais de um.
+
+### Alterado
+
+- Plugin `reporteme`: de `2.0.2` para `2.1.0`.
+
 ## [2.0.2] - 2026-12-10
 
 ### Alterado

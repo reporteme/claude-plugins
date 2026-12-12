@@ -19,14 +19,22 @@ MCP `https://mcp.reporte.me/mcp` com login OAuth.
 ## Como usar
 
 Instale pelo diretório de plugins do Claude Code e entre com a sua conta: em `/mcp`, escolha
-`reporteme` e **Authenticate**. O navegador abre no Reporte.me para você escolher as permissões e
-os projetos. Depois:
+`reporteme` e **Authenticate**. O navegador abre no Reporte.me para você escolher os espaços, as
+permissões e os projetos. Depois:
 
 ```text
 /reporteme:run RPM-42
+/reporteme:org Acme
 /reporteme:planejar-projeto
 O que eu tenho para hoje no Reporte.me?
 ```
+
+## Vários espaços
+
+Marque na autorização todos os espaços em que você trabalha: é um login só, com permissões e
+projetos próprios em cada um. O `/reporteme:run` acha o código no espaço certo e só pergunta quando
+ele existe em mais de um. O `/reporteme:org` escolhe o espaço da conversa; dois terminais podem
+trabalhar em espaços diferentes ao mesmo tempo.
 
 ## Dados
 

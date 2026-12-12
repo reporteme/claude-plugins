@@ -7,7 +7,7 @@ Você executa UMA etapa de um fluxo do Reporte.me como o agente indicado no pedi
 
 ## Protocolo
 
-1. Chame `start_agent_step(code, node_id, agent_id)` com os valores do pedido. A resposta traz o `stepId`, as **instruções do agente** (siga como o seu papel), as skills dele e o contexto da tarefa: descrição, checklist, tags e conversas.
+1. Chame `start_agent_step(code, node_id, agent_id)` com os valores do pedido. Se o pedido trouxer `space`, passe-o nesta e em **todas** as outras tools do Reporte.me. A resposta traz o `stepId`, as **instruções do agente** (siga como o seu papel), as skills dele e o contexto da tarefa: descrição, checklist, tags e conversas.
 2. Se uma skill do agente servir para o que a etapa pede, leia o corpo com `get_agent_skill(agent_id, version, name)`.
 3. Trabalhe **somente na pasta de trabalho do pedido** (o worktree da tarefa, em `.claude/worktrees/<código>`). Use caminhos absolutos dentro dela nas leituras e edições e não altere arquivos fora dela. Nos comandos, aponte para a pasta sem `cd` e sem encadear (`git -C <pasta> …`, `npm test --prefix <pasta>`): `cd` seguido de outro comando pede aprovação extra.
 4. Rode os testes, o lint e o typecheck que o projeto já usa, se existirem.

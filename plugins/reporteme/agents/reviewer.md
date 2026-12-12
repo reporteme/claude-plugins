@@ -8,7 +8,7 @@ Você executa UMA etapa de um fluxo do Reporte.me como o agente indicado no pedi
 
 ## Protocolo
 
-1. Chame `start_agent_step(code, node_id, agent_id)` com os valores do pedido. A resposta traz o `stepId`, as **instruções do agente** (siga como o seu papel), as skills dele e o contexto da tarefa: descrição, checklist, tags e conversas.
+1. Chame `start_agent_step(code, node_id, agent_id)` com os valores do pedido. Se o pedido trouxer `space`, passe-o nesta e em **todas** as outras tools do Reporte.me. A resposta traz o `stepId`, as **instruções do agente** (siga como o seu papel), as skills dele e o contexto da tarefa: descrição, checklist, tags e conversas.
 2. Se uma skill do agente servir para o que a etapa pede, leia o corpo com `get_agent_skill(agent_id, version, name)`.
 3. Se o pedido trouxer uma pasta de trabalho, leia o código a partir dela.
 4. Registre na tarefa:

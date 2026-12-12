@@ -29,6 +29,23 @@ projeto, move a tarefa no quadro e registra o que fez no checklist.
 | `finish_story_run` | Concluir história | Executar tarefas |
 <!-- /tools -->
 
+## Vários espaços de trabalho
+
+Na autorização, marque todos os espaços em que você trabalha. É um login só, e cada espaço tem as
+permissões e os projetos dele:
+
+```text
+/reporteme:run RPM-42              # procura nos espaços do login; pergunta se houver repetido
+/reporteme:org                     # lista os espaços e escolhe o desta conversa
+/reporteme:org Acme
+```
+
+- A escolha vale só para a conversa: outro terminal pode estar em outro espaço.
+- Nada é gravado sem o espaço definido: com vários no login, a chamada sem espaço é recusada.
+- Para incluir um espaço num login já feito, saia e entre de novo:
+  `claude mcp logout plugin:reporteme:reporteme` e `claude mcp login plugin:reporteme:reporteme`.
+- Cada espaço aparece em **Central › Integrações › Tokens** dele; revogar ali tira só aquele espaço.
+
 ## Fluxos de agentes
 
 Um fluxo é montado na aba **Fluxo** do quadro: um gatilho manual escolhe as tarefas (por status,
@@ -75,6 +92,7 @@ com prazo, estimativa e dependências.
 <!-- tools: planejamento -->
 | Tool | O que faz | Permissão |
 |---|---|---|
+| `list_spaces` | Listar espaços do login | — |
 | `get_workspace` | Espaço do token | — |
 | `list_projects` | Listar projetos, quadros e listas | Ler tarefas e histórias |
 | `create_board` | Criar quadro | Criar e editar tarefas e quadros |
@@ -82,6 +100,8 @@ com prazo, estimativa e dependências.
 | `create_list` | Criar lista | Criar e editar tarefas e quadros |
 | `create_task` | Criar tarefa | Criar e editar tarefas e quadros |
 | `update_task` | Editar tarefa | Criar e editar tarefas e quadros |
+| `set_task_alert` | Agendar alerta da tarefa | Criar e editar tarefas e quadros |
+| `remove_task_alert` | Remover alerta da tarefa | Criar e editar tarefas e quadros |
 | `list_agents` | Listar agentes | Ler tarefas e histórias ou Criar e editar tarefas e quadros |
 | `get_day_summary` | Resumo do dia | Ler tarefas e histórias ou Criar e editar tarefas e quadros |
 <!-- /tools -->

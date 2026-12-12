@@ -24,8 +24,11 @@ Se as tools do servidor `reporteme` (`resolve_code`, `start_task`…) não estiv
 
 ## 1. Descobrir o que é
 
-Chame `resolve_code` com o código.
+Chame `resolve_code` com o código, sem `space`: ele procura em todos os espaços do login. Se o usuário já escolheu um espaço nesta conversa (`/reporteme:org`) ou disse um no pedido, passe esse `space`; não achou nele, chame de novo sem `space`.
 
+**Espaço:** se a resposta trouxer `space`, diga ao usuário em qual espaço o item está e passe `space` com esse `id` em **todas** as chamadas seguintes (`start_task`, `set_task_checklist`, `finish_task`…), inclusive nos pedidos a subagentes. Sem `space` na resposta, o login tem um espaço só: não passe nada.
+
+- Se der `SPACE_REQUIRED`, o código existe em mais de um espaço: pergunte ao usuário qual, com as opções da mensagem, e repita com `space`.
 - Se der `CODE_NOT_FOUND` ou `AMBIGUOUS_CODE`, mostre a mensagem ao usuário e pare.
 - `kind: "task"` → siga a seção 2.
 - `kind: "story"` → siga a seção 3.
@@ -90,7 +93,7 @@ Um fluxo é uma sequência de etapas montada no Reporte.me (aba Fluxo do quadro)
         - perfil `EDIT` → `reporteme:executor`; perfil `READ_ONLY` → `reporteme:reviewer`;
         - se a etapa tiver mais de um agente `EDIT`, rode esses um depois do outro (mesma pasta); os de leitura seguem em paralelo;
         - se o agente tiver `model`, use esse modelo no subagente;
-        - no pedido de cada subagente vão: o código da tarefa, o `node_id` da etapa, o `agent_id`, a pasta de trabalho e a instrução adicional do usuário, se houver.
+        - no pedido de cada subagente vão: o código da tarefa, o `node_id` da etapa, o `agent_id`, o `space` (se a seção 1 trouxe um), a pasta de trabalho e a instrução adicional do usuário, se houver.
 
         Espere todos. O resultado da etapa é o pior veredito: `blocked`, depois `needs_action`, depois `approved`.
       - **etapa `action`**: `apply_workflow_action(code, node_id)`. `ok: true` conta como `approved`; `ok: false` como `needs_action`.
