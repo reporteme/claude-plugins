@@ -2,6 +2,13 @@
 
 Mudanças de `@reporte.me/claude-plugin` (`apps/rpm-fed-claude-plugin`). Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versão [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.1.1] - 2026-12-21
+
+### Alterado
+
+- README: a tabela de favoritos traz `create_bookmarks` (vários de uma vez) e o grupo em `create_bookmark`/`update_bookmark`, que chegaram ao servidor MCP.
+- Plugin `reporteme`: de `2.1.0` para `2.1.1`.
+
 ## [2.1.0] - 2026-12-11
 
 ### Adicionado

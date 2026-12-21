@@ -21,6 +21,8 @@ projeto, move a tarefa no quadro e registra o que fez no checklist.
 | `get_story` | Ler história | Ler tarefas e histórias |
 | `search_tasks` | Buscar tarefas | Ler tarefas e histórias |
 | `get_task_attachment` | Ver anexo | Ler anexos |
+| `start_task_upload` | Iniciar envio de anexo | Enviar anexos |
+| `finish_task_upload` | Concluir envio de anexo | Enviar anexos |
 | `start_task` | Iniciar tarefa | Executar tarefas |
 | `set_task_checklist` | Atualizar checklist | Executar tarefas |
 | `finish_task` | Concluir tarefa | Executar tarefas |
@@ -177,6 +179,7 @@ Permissões à parte, também desmarcadas no login: **Editar descrição e exclu
 | `update_description` | Reescrever descrição (pede confirmação) | Editar descrição e excluir tarefas |
 | `update_checklist_item` | Renomear item do checklist | Executar tarefas |
 | `remove_checklist_item` | Remover item do checklist (pede confirmação) | Editar descrição e excluir tarefas |
+| `remove_task_attachment` | Excluir anexo da tarefa (pede confirmação) | Editar descrição e excluir tarefas |
 | `archive_task` | Excluir (arquivar) tarefa (pede confirmação) | Editar descrição e excluir tarefas |
 | `restore_task` | Restaurar tarefa | Editar descrição e excluir tarefas |
 | `update_list` | Editar lista | Criar e editar tarefas e quadros |
@@ -254,6 +257,7 @@ páginas, notas e cursos** e **Ler arquivos**. Contas usam as permissões de tar
 | `archive_lesson` | Mandar aula para a Lixeira (pede confirmação) | Criar e editar páginas, notas e cursos |
 | `list_bookmarks` | Listar favoritos | Ler páginas, notas e cursos |
 | `create_bookmark` | Criar favorito | Criar e editar páginas, notas e cursos |
+| `create_bookmarks` | Criar vários favoritos | Criar e editar páginas, notas e cursos |
 | `update_bookmark` | Editar favorito | Criar e editar páginas, notas e cursos |
 | `archive_bookmark` | Mandar favorito para a Lixeira (pede confirmação) | Criar e editar páginas, notas e cursos |
 | `list_files` | Listar arquivos | Ler arquivos |
