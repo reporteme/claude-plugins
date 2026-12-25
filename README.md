@@ -290,6 +290,43 @@ você envia pelo editor.
 
 - Editar vários blocos de uma vez, remover bloco e publicar **pedem a sua confirmação**.
 
+## O que as ferramentas podem fazer
+
+O servidor MCP lê e também altera dados do seu espaço. As ferramentas que enviam, publicam, apagam,
+lidam com contas ou mudam quem participa de algo são estas:
+
+- **Enviam:** `send_form_email` manda por e-mail o link de um formulário aos endereços que você
+  informar, e e-mail enviado não se desfaz. `set_task_alert` agenda uma notificação push para os
+  responsáveis da tarefa. `add_task_comment` comenta na tarefa. `start_task_upload` e
+  `finish_task_upload` enviam um arquivo seu para anexar a uma tarefa.
+- **Publicam:** `publish_site` põe o site da organização no ar para qualquer visitante. Com o site já
+  publicado, `add_site_block`, `update_site_blocks` e `remove_site_block` mudam a página na hora.
+  `create_form` cria um formulário que já fica no ar pelo link. `update_course` pode publicar um
+  curso.
+- **Apagam de vez:** `delete_form_response` (resposta de formulário), `delete_agent` (agente e
+  versões) e `delete_agile_item` (squad, sprint, épico, objetivo, status, quarter ou
+  resultado-chave).
+- **Mandam para a Lixeira ou arquivam, com volta:** `archive_task`, `archive_list`, `archive_board`,
+  `archive_form`, `archive_page`, `archive_course_module`, `archive_lesson`, `archive_bookmark`,
+  `archive_bill`, `archive_agile_item` e `remove_task_attachment`.
+- **Removem ou substituem conteúdo:** `remove_checklist_item`, `remove_form_field`,
+  `remove_agent_skill`, `remove_absence`, `remove_story_resource`, `remove_task_alert`,
+  `update_description`, `replace_note` e `replace_lesson_text`. `close_sprint` e `cancel_sprint`
+  encerram uma sprint e não se desfazem; `reopen_story` tira uma história de concluída.
+- **Contas a pagar:** `create_bill`, `update_bill`, `set_bill_status` e `archive_bill` só mantêm o
+  registro das contas (valor, vencimento, pago ou pendente). Nenhuma ferramenta faz pagamento,
+  transfere dinheiro ou acessa banco.
+- **Pessoas e acesso:** `set_squad_member` e `remove_squad_member` mudam quem está numa squad, e
+  `assign_task` muda os responsáveis de uma tarefa. Nenhuma ferramenta convida pessoas para o espaço
+  nem muda papéis ou permissões. `create_agent`, `update_agent`, `add_agent_skill` e
+  `update_agent_skill` criam e editam agentes de IA do espaço.
+
+As demais criam, editam ou leem tarefas, quadros, planejamento ágil, formulários, páginas, cursos,
+favoritos e contas. As ações marcadas como destrutivas, entre elas enviar e-mail, publicar o site,
+apagar, arquivar e substituir texto, mostram uma prévia e só valem depois da sua confirmação. Criar e
+editar, adicionar bloco ao site e publicar curso não têm essa segunda etapa no servidor. Cada
+conexão só usa as permissões que você marcar no login.
+
 ## Instalação
 
 1. Instale e entre, pelo terminal:
@@ -336,7 +373,8 @@ cada forma de integrar fica em <https://reporte.me/integrations/manual>.
 | Subagentes `reporteme:executor` e `reporteme:reviewer` | Uma etapa de fluxo com o agente do catálogo: o primeiro edita no worktree da tarefa, o segundo só lê |
 | Servidor MCP `reporteme` | `https://mcp.reporte.me/mcp`, com login OAuth no Reporte.me |
 
-Nada do seu código é enviado ao Reporte.me: só o que o agente escreve no seu espaço.
+O seu código não é enviado ao Reporte.me: só o que o agente escreve no seu espaço e os arquivos que
+você pedir para anexar.
 
 ## Exemplos de pedido
 
@@ -350,9 +388,10 @@ Liste as respostas da última semana do formulário de inscrição.
 
 ## Privacidade e segurança
 
-- O plugin só conversa com `https://mcp.reporte.me`. O que chega ao Reporte.me é o que o agente
-  escreve no seu espaço (checklist, comentários, tarefas e quadros criados). Código, arquivos e
-  transcript ficam na sua máquina.
+- O plugin conversa com `https://mcp.reporte.me`. O que chega ao Reporte.me é o que o agente escreve
+  no seu espaço (checklist, comentários, tarefas e quadros criados) e os arquivos que você pedir para
+  anexar a uma tarefa, enviados direto ao armazenamento do Reporte.me por um endereço temporário. O
+  resto do código, dos arquivos e o transcript ficam na sua máquina.
 - Cada conexão vê só os projetos e as permissões escolhidos no login, e é revogada em
   **Central › Integrações › Tokens**.
 - Política de privacidade: <https://reporte.me/terms#privacidade>.
