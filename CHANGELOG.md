@@ -2,6 +2,14 @@
 
 Mudanças de `@reporte.me/claude-plugin` (`apps/rpm-fed-claude-plugin`). Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versão [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.1.2] - 2026-12-25
+
+### Alterado
+
+- READMEs e `description` do `plugin.json`: dizem quais tools enviam, publicam, apagam, lidam com contas e mudam membros, e quais pedem confirmação. O diretório da Claude recusou o conector em 12 de dez. por "Undescribed server tools that send or delete".
+- READMEs: a seção de dados cita o envio de anexos pedido pelo usuário (`start_task_upload`).
+- Plugin `reporteme`: de `2.1.1` para `2.1.2`.
+
 ## [2.1.1] - 2026-12-21
 
 ### Alterado
