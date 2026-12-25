@@ -11,9 +11,9 @@ O primeiro termo é o código (ex.: `RPM-42`); o resto, se houver, é uma instru
 
 Se as tools do servidor `reporteme` (`resolve_code`, `start_task`…) não estiverem disponíveis nesta sessão, **não tente configurar nada**: o plugin já declara o servidor e o login é do usuário. Diga ao usuário, e pare, que:
 
-- ele precisa entrar no Reporte.me: `/mcp` → `reporteme` → **Authenticate** (abre o navegador; ele autoriza e volta), ou, num terminal, `claude mcp login plugin:reporteme:reporteme`;
-- se o `/mcp` mostrar o servidor com erro, confira a versão do Claude Code (`claude --version`) e o manual;
-- o passo a passo está em https://reporte.me/integrations/manual.
+- ele precisa entrar no Reporte.me: menu MCP do Claude Code → `reporteme` → **Authenticate** (abre o navegador; ele autoriza e volta);
+- se o menu MCP mostrar o servidor com erro, confira se o Claude Code está atualizado e veja o manual;
+- o passo a passo está no [manual de integrações](https://reporte.me/integrations/manual).
 
 ## Regras de segurança (valem o tempo todo)
 
@@ -83,9 +83,8 @@ Um fluxo é uma sequência de etapas montada no Reporte.me (aba Fluxo do quadro)
 2. **Peça UMA aprovação** com a ferramenta de perguntas (AskUserQuestion): rodar todas as tarefas, escolher tarefas ou cancelar. Depois do sim, não pergunte de novo a cada etapa.
 3. `start_workflow_run(code, task_codes?)`. Informe as tarefas puladas (`skipped`).
 4. Para **cada** tarefa da `queue`, na ordem, **uma tarefa por vez**:
-   1. Se alguma etapa tem agente de perfil `EDIT`, crie um worktree para a tarefa a partir do commit atual, dentro do projeto (as edições ficam no diretório aberto, sem pedido extra de permissão) e sem tocar nos arquivos do usuário:
-      `git worktree add -b reporteme/<código-em-minúsculas> .claude/worktrees/<código-em-minúsculas>`
-      (se já existir, reuse). Um comando por chamada, sem `&&`, `||` nem redirecionamento, e nada de editar arquivos dentro de `.git`.
+   1. Se alguma etapa tem agente de perfil `EDIT`, crie um worktree do Git para a tarefa a partir do commit atual, dentro do projeto (as edições ficam no diretório aberto, sem pedido extra de permissão) e sem tocar nos arquivos do usuário:
+      branch nova `reporteme/<código-em-minúsculas>`, na pasta `.claude/worktrees/<código-em-minúsculas>` (se já existir, reuse). Uma ação por chamada, sem encadear nem redirecionar, e nada de editar os arquivos internos do Git.
 
       Todo agente `EDIT` da tarefa trabalha nessa pasta; passe o caminho absoluto dela no pedido.
    2. Comece em `start` e siga:
@@ -101,6 +100,6 @@ Um fluxo é uma sequência de etapas montada no Reporte.me (aba Fluxo do quadro)
       - `next` nulo → a tarefa terminou com `approved`.
    3. `finish_workflow_task(code, result, summary)` com o resultado final e um resumo curto.
 5. No fim (ou se o usuário mandar parar), `finish_workflow_run(code, summary)`: ele libera as tarefas da fila que não rodaram.
-6. Mostre o quadro final: tarefa → resultado → veredito de cada agente, e as pastas e branches criadas. Se `.claude/worktrees/` aparecer no `git status` do projeto, diga ao usuário que pode ignorá-la (ex.: `.claude/worktrees/` no `.gitignore`); não altere esse arquivo por conta própria.
+6. Mostre o quadro final: tarefa → resultado → veredito de cada agente, e as pastas e branches criadas. Se `.claude/worktrees/` aparecer como mudança no Git do projeto, diga ao usuário que pode pôr essa pasta na lista de ignorados; não altere essa lista por conta própria.
 
 Não faça commit nem push a menos que o usuário peça. O Reporte.me mostra a execução ao vivo na aba Fluxo do quadro.

@@ -5,10 +5,10 @@ argument-hint: "[nome do espaço]"
 
 Você vai escolher em qual espaço de trabalho do Reporte.me esta conversa atua. Pedido do usuário: `$ARGUMENTS`.
 
-Se a tool `list_spaces` do servidor `reporteme` não estiver disponível, diga ao usuário, e pare, que ele precisa entrar no Reporte.me: `/mcp` → `reporteme` → **Authenticate** ou, num terminal, `claude mcp login plugin:reporteme:reporteme`.
+Se a tool `list_spaces` do servidor `reporteme` não estiver disponível, diga ao usuário, e pare, que ele precisa entrar no Reporte.me: menu MCP do Claude Code → `reporteme` → **Authenticate**.
 
 1. Chame `list_spaces`.
-2. Só um espaço: diga qual é e que, para incluir outros, ele entra de novo (`claude mcp logout plugin:reporteme:reporteme` e depois `claude mcp login plugin:reporteme:reporteme`) e marca os espaços na tela de autorização. Não rode esses comandos por conta própria. Pare.
+2. Só um espaço: diga qual é e que, para incluir outros, ele sai e entra de novo no servidor `reporteme`, pelo menu MCP do Claude Code, e marca os espaços na tela de autorização. Não faça isso por conta própria. Pare.
 3. Com um nome no pedido: escolha o espaço com esse nome, sem diferenciar maiúsculas nem acentos. Se nenhum ou mais de um casar, mostre a lista e pergunte.
 4. Sem nome: pergunte qual usar, com a ferramenta de perguntas (AskUserQuestion) quando houver até 4 espaços, ou mostrando a lista.
 5. Confirme numa linha, com o nome do espaço, e use o `id` dele.

@@ -2,6 +2,14 @@
 
 Mudanças de `@reporte.me/claude-plugin` (`apps/rpm-fed-claude-plugin`). Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versão [SemVer](https://semver.org/lang/pt-BR/).
 
+## [2.1.3] - 2026-12-25
+
+### Alterado
+
+- Comandos, agentes, skill e README do plugin: instruções em prosa no lugar de comandos de terminal. O diretório da Claude recusou a 2.1.2 por "Commands in the plugin's text". O comportamento não muda: worktree por tarefa, testes do projeto e login pelo menu MCP.
+- README do plugin: diz que os fluxos abrem subagentes e rodam os testes do projeto.
+- Plugin `reporteme`: de `2.1.2` para `2.1.3`.
+
 ## [2.1.2] - 2026-12-25
 
 ### Alterado

@@ -9,7 +9,8 @@ MCP `https://mcp.reporte.me/mcp` com login OAuth.
 - Executa uma tarefa pelo código: o Claude lê a descrição, o print e o trecho de HTML capturados,
   corrige no repositório em que você está, registra no checklist o que fez e move a tarefa para
   revisão. Com o código de uma história, você escolhe quais tarefas executar; com o de um fluxo,
-  os agentes do quadro rodam etapa a etapa.
+  os agentes do quadro rodam etapa a etapa: o Claude Code abre um subagente por agente do fluxo, em
+  uma cópia de trabalho separada quando ele edita código, e roda os testes que o projeto já usa.
 - Planeja um projeto no Ágil a partir da conversa: OKRs, squads, sprints, feriados de cada cidade e
   tarefas estimadas e alocadas, gravados só depois do seu OK.
 - Com as permissões escolhidas no login, cria quadros, listas e tarefas, edita formulários,
@@ -55,16 +56,14 @@ conexão só usa as permissões que você marcar no login.
 
 ## Como usar
 
-Instale pelo diretório de plugins do Claude Code e entre com a sua conta: em `/mcp`, escolha
+Adicione o plugin pelo diretório da Claude e entre com a sua conta: no menu MCP, escolha
 `reporteme` e **Authenticate**. O navegador abre no Reporte.me para você escolher os espaços, as
 permissões e os projetos. Depois:
 
-```text
-/reporteme:run RPM-42
-/reporteme:org Acme
-/reporteme:planejar-projeto
-O que eu tenho para hoje no Reporte.me?
-```
+- `/reporteme:run RPM-42` executa a tarefa, a história ou o fluxo com esse código.
+- `/reporteme:org Acme` escolhe o espaço da conversa.
+- `/reporteme:planejar-projeto` monta um projeto no Ágil.
+- Ou peça em texto: "O que eu tenho para hoje no Reporte.me?"
 
 ## Vários espaços
 
@@ -81,7 +80,7 @@ anexar a uma tarefa, enviados direto ao armazenamento do Reporte.me por um ender
 resto do seu código, dos seus arquivos e o transcript ficam na sua máquina. A conexão vê só os projetos escolhidos e pode ser revogada a
 qualquer momento em Central › Integrações › Tokens.
 
-- Documentação: <https://reporte.me/recursos/agentes-de-ia>
-- Política de privacidade: <https://reporte.me/terms#privacidade>
-- Suporte e vulnerabilidades: <contato@reporte.me>
+- [Documentação](https://reporte.me/recursos/agentes-de-ia)
+- [Política de privacidade](https://reporte.me/terms#privacidade)
+- Suporte e vulnerabilidades: contato@reporte.me
 - Licença: MIT

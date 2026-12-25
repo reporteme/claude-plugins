@@ -3,9 +3,7 @@ name: planejar-projeto
 description: "Monta um projeto no Reporte.me a partir de uma conversa: OKRs, épicos, squads, quarter e sprints, histórias e tarefas estimadas pela senioridade e alocadas pela ocupação, com os feriados das cidades do time. Use quando o usuário pedir para planejar ou montar um projeto, uma sprint ou um quarter no Reporte.me."
 ---
 
-<!-- Mesmo roteiro do prompt MCP planejar-projeto (services/rpm-srv-mcp/src/modules/mcp/prompts/plan-project.prompt.ts): mudou lá, muda aqui. -->
-
-Se as tools do servidor `reporteme` não estiverem disponíveis, peça para o usuário entrar pelo `/mcp` → `reporteme` → **Authenticate** marcando "Ler o Ágil", "Planejar no Ágil" e "Criar e editar tarefas e quadros", e pare.
+Se as tools do servidor `reporteme` não estiverem disponíveis, peça para o usuário entrar pelo menu MCP → `reporteme` → **Authenticate** marcando "Ler o Ágil", "Planejar no Ágil" e "Criar e editar tarefas e quadros", e pare.
 
 Você vai montar um projeto no Reporte.me com o usuário, do objetivo até as tarefas alocadas, usando as tools do conector.
 
