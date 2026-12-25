@@ -13,8 +13,45 @@ MCP `https://mcp.reporte.me/mcp` com login OAuth.
 - Planeja um projeto no Ágil a partir da conversa: OKRs, squads, sprints, feriados de cada cidade e
   tarefas estimadas e alocadas, gravados só depois do seu OK.
 - Com as permissões escolhidas no login, cria quadros, listas e tarefas, edita formulários,
-  escreve em notas e monta o site da organização (blocos do editor do site e publicação). Toda
-  ação que apaga, sobrescreve ou publica mostra uma prévia e pede a sua confirmação.
+  envia formulários por e-mail, escreve em notas e cursos, registra contas a pagar e monta e publica
+  o site da organização.
+
+## O que as ferramentas podem fazer
+
+O servidor MCP lê e também altera dados do seu espaço. As ferramentas que enviam, publicam, apagam,
+lidam com contas ou mudam quem participa de algo são estas:
+
+- **Enviam:** `send_form_email` manda por e-mail o link de um formulário aos endereços que você
+  informar, e e-mail enviado não se desfaz. `set_task_alert` agenda uma notificação push para os
+  responsáveis da tarefa. `add_task_comment` comenta na tarefa. `start_task_upload` e
+  `finish_task_upload` enviam um arquivo seu para anexar a uma tarefa.
+- **Publicam:** `publish_site` põe o site da organização no ar para qualquer visitante. Com o site já
+  publicado, `add_site_block`, `update_site_blocks` e `remove_site_block` mudam a página na hora.
+  `create_form` cria um formulário que já fica no ar pelo link. `update_course` pode publicar um
+  curso.
+- **Apagam de vez:** `delete_form_response` (resposta de formulário), `delete_agent` (agente e
+  versões) e `delete_agile_item` (squad, sprint, épico, objetivo, status, quarter ou
+  resultado-chave).
+- **Mandam para a Lixeira ou arquivam, com volta:** `archive_task`, `archive_list`, `archive_board`,
+  `archive_form`, `archive_page`, `archive_course_module`, `archive_lesson`, `archive_bookmark`,
+  `archive_bill`, `archive_agile_item` e `remove_task_attachment`.
+- **Removem ou substituem conteúdo:** `remove_checklist_item`, `remove_form_field`,
+  `remove_agent_skill`, `remove_absence`, `remove_story_resource`, `remove_task_alert`,
+  `update_description`, `replace_note` e `replace_lesson_text`. `close_sprint` e `cancel_sprint`
+  encerram uma sprint e não se desfazem; `reopen_story` tira uma história de concluída.
+- **Contas a pagar:** `create_bill`, `update_bill`, `set_bill_status` e `archive_bill` só mantêm o
+  registro das contas (valor, vencimento, pago ou pendente). Nenhuma ferramenta faz pagamento,
+  transfere dinheiro ou acessa banco.
+- **Pessoas e acesso:** `set_squad_member` e `remove_squad_member` mudam quem está numa squad, e
+  `assign_task` muda os responsáveis de uma tarefa. Nenhuma ferramenta convida pessoas para o espaço
+  nem muda papéis ou permissões. `create_agent`, `update_agent`, `add_agent_skill` e
+  `update_agent_skill` criam e editam agentes de IA do espaço.
+
+As demais criam, editam ou leem tarefas, quadros, planejamento ágil, formulários, páginas, cursos,
+favoritos e contas. As ações marcadas como destrutivas, entre elas enviar e-mail, publicar o site,
+apagar, arquivar e substituir texto, mostram uma prévia e só valem depois da sua confirmação. Criar e
+editar, adicionar bloco ao site e publicar curso não têm essa segunda etapa no servidor. Cada
+conexão só usa as permissões que você marcar no login.
 
 ## Como usar
 
@@ -38,9 +75,10 @@ trabalhar em espaços diferentes ao mesmo tempo.
 
 ## Dados
 
-O plugin só conversa com `https://mcp.reporte.me`. O que chega ao Reporte.me é o que o agente
-escreve no seu espaço (checklist, comentários, tarefas e quadros criados). O seu código, os
-arquivos e o transcript ficam na sua máquina. A conexão vê só os projetos escolhidos e pode ser revogada a
+O plugin conversa com `https://mcp.reporte.me`. O que chega ao Reporte.me é o que o agente escreve no
+seu espaço (checklist, comentários, tarefas e quadros criados) e os arquivos que você pedir para
+anexar a uma tarefa, enviados direto ao armazenamento do Reporte.me por um endereço temporário. O
+resto do seu código, dos seus arquivos e o transcript ficam na sua máquina. A conexão vê só os projetos escolhidos e pode ser revogada a
 qualquer momento em Central › Integrações › Tokens.
 
 - Documentação: <https://reporte.me/recursos/agentes-de-ia>
