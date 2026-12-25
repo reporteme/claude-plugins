@@ -1,8 +1,8 @@
 {
   "name": "reporteme",
   "displayName": "Reporte.me",
-  "version": "2.1.1",
-  "description": "Executa tarefas, histórias e fluxos de agentes do Reporte.me pelo código: lê a tarefa (descrição, print, caminho HTML), corrige no projeto, atualiza status e checklist. Com as permissões de escrita, também cria quadros, listas e tarefas, edita descrições, arquiva tarefas e edita formulários, e planeja um projeto no Ágil (OKRs, squads, sprints, feriados e tarefas alocadas) a partir de uma conversa.",
+  "version": "2.1.2",
+  "description": "Executa tarefas, histórias e fluxos de agentes do Reporte.me pelo código: lê a tarefa, corrige no projeto e atualiza status e checklist. Com as permissões que você marcar no login, também cria e edita tarefas, quadros, formulários, notas, cursos e o planejamento ágil, envia formulários por e-mail, publica o site da organização, registra contas (sem fazer pagamentos), muda membros de squads e arquiva ou apaga itens. Enviar e-mail, publicar o site e apagar pedem confirmação.",
   "author": {
     "name": "Reporte.me",
     "email": "contato@reporte.me"
