@@ -2,6 +2,18 @@
 
 Mudanças de `@reporte.me/claude-plugin` (`apps/rpm-fed-claude-plugin`). Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), versão [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+## [2.1.4] - 2026-12-28
+
+### Alterado
+
+- READMEs: a seção do que as ferramentas podem fazer descreve as que enviam dados a APIs externas, registram pagamentos, mudam quem vê e edita as respostas, removem regra de formulário e publicam imagens do site.
+- Plugin `reporteme`: de `2.1.3` para `2.1.4`.
+- READMEs: tabela de tools com saldo, movimentações e quem vê as respostas dos formulários, que chegam ao servidor MCP 0.17.0.
+- READMEs: tabela de tools com as regras de formulário, as APIs, as parcelas, os pagamentos e a conciliação, que chegam ao servidor MCP 0.16.0.
+- READMEs: tabela de tools e a lista das que enviam e apagam, com imagem de quadro, capa de página, vídeo e material de aula, dúvidas do curso e criação do curso em lote, que chegam ao servidor MCP 0.12.0.
+
 ## [2.1.3] - 2026-12-25
 
 ### Alterado

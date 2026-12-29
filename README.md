@@ -101,9 +101,12 @@ com prazo, estimativa e dependências.
 | `update_board` | Editar quadro | Criar e editar tarefas e quadros |
 | `create_list` | Criar lista | Criar e editar tarefas e quadros |
 | `create_task` | Criar tarefa | Criar e editar tarefas e quadros |
+| `create_tasks` | Criar várias tarefas | Criar e editar tarefas e quadros |
+| `create_boards` | Criar vários quadros | Criar e editar tarefas e quadros |
 | `update_task` | Editar tarefa | Criar e editar tarefas e quadros |
 | `set_task_alert` | Agendar alerta da tarefa | Criar e editar tarefas e quadros |
 | `remove_task_alert` | Remover alerta da tarefa | Criar e editar tarefas e quadros |
+| `list_task_icons` | Catálogo de ícones da tarefa | — |
 | `list_agents` | Listar agentes | Ler tarefas e histórias ou Criar e editar tarefas e quadros |
 | `get_day_summary` | Resumo do dia | Ler tarefas e histórias ou Criar e editar tarefas e quadros |
 <!-- /tools -->
@@ -198,6 +201,25 @@ Permissões à parte, também desmarcadas no login: **Editar descrição e exclu
 | `add_form_fields` | Criar campos | Editar formulários |
 | `update_form_field` | Editar campo | Editar formulários |
 | `remove_form_field` | Remover campo (pede confirmação) | Editar formulários |
+| `set_form_calculation` | Calcular um campo | Editar formulários |
+| `set_form_installments` | Gerar parcelas em outro formulário | Editar formulários |
+| `set_form_payment_control` | Painel de parcelas | Editar formulários |
+| `set_form_balance` | Movimentar saldo | Editar formulários |
+| `set_form_api_lookup` | Buscar dados de API | Editar formulários |
+| `set_form_api_options` | Carregar opções de API | Editar formulários |
+| `remove_form_rule` | Remover regra (pede confirmação) | Editar formulários |
+| `list_api_connections` | Listar APIs dos formulários | Ler formulários ou Editar formulários |
+| `create_api_connection` | Cadastrar API sem credencial (pede confirmação) | Editar formulários |
+| `test_api_connection` | Testar API | Editar formulários |
+| `list_response_installments` | Ver parcelas de uma resposta | Respostas de formulários |
+| `generate_response_installments` | Gerar parcelas de uma resposta antiga | Respostas de formulários |
+| `list_open_payments` | Listar contas em aberto | Respostas de formulários |
+| `register_payments` | Registrar pagamentos (pede confirmação) | Respostas de formulários |
+| `undo_payments` | Desfazer pagamentos (pede confirmação) | Respostas de formulários |
+| `match_bank_statement` | Conciliar extrato (OFX) | Respostas de formulários |
+| `set_form_response_editors` | Definir editores das respostas (pede confirmação) | Editar formulários |
+| `set_form_response_readers` | Definir quem vê as respostas (pede confirmação) | Editar formulários |
+| `list_response_moves` | Ver movimentações de um registro | Respostas de formulários |
 <!-- /tools -->
 
 - Reescrever descrição, excluir tarefa, remover item do checklist, remover campo, excluir formulário, excluir resposta e enviar formulário por e-mail **pedem a sua confirmação**: o agente
@@ -243,11 +265,16 @@ páginas, notas e cursos** e **Ler arquivos**. Contas usam as permissões de tar
 | `get_page` | Ler página | Ler páginas, notas e cursos |
 | `create_page` | Criar página | Criar e editar páginas, notas e cursos |
 | `update_page` | Renomear ou mover página | Criar e editar páginas, notas e cursos |
+| `start_cover_upload` | Iniciar envio de imagem de capa | Criar e editar tarefas e quadros ou Criar e editar páginas, notas e cursos |
+| `finish_cover_upload` | Concluir envio de imagem de capa | Criar e editar tarefas e quadros ou Criar e editar páginas, notas e cursos |
 | `append_note` | Acrescentar à nota | Criar e editar páginas, notas e cursos |
 | `replace_note` | Substituir o conteúdo da nota (pede confirmação) | Criar e editar páginas, notas e cursos |
 | `archive_page` | Mandar página para a Lixeira (pede confirmação) | Criar e editar páginas, notas e cursos |
 | `get_course` | Ler curso | Ler páginas, notas e cursos |
 | `update_course` | Editar curso | Criar e editar páginas, notas e cursos |
+| `create_course_content` | Criar módulos e aulas do curso | Criar e editar páginas, notas e cursos |
+| `reorder_course_modules` | Reordenar módulos do curso | Criar e editar páginas, notas e cursos |
+| `reorder_lessons` | Reordenar aulas do módulo | Criar e editar páginas, notas e cursos |
 | `create_course_module` | Criar módulo do curso | Criar e editar páginas, notas e cursos |
 | `update_course_module` | Renomear módulo do curso | Criar e editar páginas, notas e cursos |
 | `archive_course_module` | Mandar módulo para a Lixeira (pede confirmação) | Criar e editar páginas, notas e cursos |
@@ -255,6 +282,15 @@ páginas, notas e cursos** e **Ler arquivos**. Contas usam as permissões de tar
 | `update_lesson` | Editar aula | Criar e editar páginas, notas e cursos |
 | `replace_lesson_text` | Substituir o texto da aula (pede confirmação) | Criar e editar páginas, notas e cursos |
 | `archive_lesson` | Mandar aula para a Lixeira (pede confirmação) | Criar e editar páginas, notas e cursos |
+| `start_lesson_video_upload` | Iniciar envio do vídeo da aula | Criar e editar páginas, notas e cursos |
+| `finish_lesson_video_upload` | Concluir envio do vídeo da aula | Criar e editar páginas, notas e cursos |
+| `start_lesson_file_upload` | Iniciar envio do material da aula | Criar e editar páginas, notas e cursos |
+| `finish_lesson_file_upload` | Concluir envio do material da aula | Criar e editar páginas, notas e cursos |
+| `remove_lesson_media` | Remover vídeo ou material da aula (pede confirmação) | Criar e editar páginas, notas e cursos |
+| `list_lesson_comments` | Dúvidas da aula | Ler páginas, notas e cursos |
+| `add_lesson_comment` | Comentar na aula | Criar e editar páginas, notas e cursos |
+| `resolve_lesson_comment` | Resolver dúvida da aula | Criar e editar páginas, notas e cursos |
+| `get_course_progress` | Progresso dos alunos | Ler páginas, notas e cursos |
 | `list_bookmarks` | Listar favoritos | Ler páginas, notas e cursos |
 | `create_bookmark` | Criar favorito | Criar e editar páginas, notas e cursos |
 | `create_bookmarks` | Criar vários favoritos | Criar e editar páginas, notas e cursos |
@@ -283,6 +319,8 @@ você envia pelo editor.
 | `get_site` | Ler o site | Ler o site |
 | `list_site_block_types` | Catálogo de blocos do site | Ler o site |
 | `add_site_block` | Adicionar bloco ao site | Editar e publicar o site |
+| `start_site_image_upload` | Iniciar envio de imagens do site | Editar e publicar o site |
+| `finish_site_image_upload` | Concluir envio de imagens do site | Editar e publicar o site |
 | `update_site_blocks` | Editar blocos do site (pede confirmação) | Editar e publicar o site |
 | `remove_site_block` | Remover bloco do site (pede confirmação) | Editar e publicar o site |
 | `publish_site` | Publicar o site (pede confirmação) | Editar e publicar o site |
@@ -297,29 +335,41 @@ lidam com contas ou mudam quem participa de algo são estas:
 
 - **Enviam:** `send_form_email` manda por e-mail o link de um formulário aos endereços que você
   informar, e e-mail enviado não se desfaz. `set_task_alert` agenda uma notificação push para os
-  responsáveis da tarefa. `add_task_comment` comenta na tarefa. `start_task_upload` e
-  `finish_task_upload` enviam um arquivo seu para anexar a uma tarefa.
+  responsáveis da tarefa. `add_task_comment` comenta na tarefa e `add_lesson_comment`,
+  na aula de um curso, com aviso a quem participa da conversa. As tools `start_*_upload` e
+  `finish_*_upload` enviam um arquivo seu: anexo de tarefa (`task`), imagem de quadro ou capa de
+  página (`cover`), vídeo da aula (`lesson_video`), material da aula (`lesson_file`) e imagens do
+  site (`site_image`), que ficam públicas.
+- **Enviam dados a uma API externa:** com as regras `set_form_api_lookup` e `set_form_api_options`, o
+  formulário manda à API escolhida os campos que a regra citar, a cada preenchimento, e a API pode
+  receber métodos que alteram dados, se a organização liberar. `create_api_connection` cadastra uma
+  API sem senha nem token (com credencial, só um administrador, pela tela) e `test_api_connection`
+  faz uma consulta de teste.
 - **Publicam:** `publish_site` põe o site da organização no ar para qualquer visitante. Com o site já
   publicado, `add_site_block`, `update_site_blocks` e `remove_site_block` mudam a página na hora.
   `create_form` cria um formulário que já fica no ar pelo link. `update_course` pode publicar um
   curso.
 - **Apagam de vez:** `delete_form_response` (resposta de formulário), `delete_agent` (agente e
   versões) e `delete_agile_item` (squad, sprint, épico, objetivo, status, quarter ou
-  resultado-chave).
+  resultado-chave). `remove_lesson_media` apaga de vez o vídeo de uma aula; o material sai da aula e
+  continua nos arquivos.
 - **Mandam para a Lixeira ou arquivam, com volta:** `archive_task`, `archive_list`, `archive_board`,
   `archive_form`, `archive_page`, `archive_course_module`, `archive_lesson`, `archive_bookmark`,
   `archive_bill`, `archive_agile_item` e `remove_task_attachment`.
-- **Removem ou substituem conteúdo:** `remove_checklist_item`, `remove_form_field`,
+- **Removem ou substituem conteúdo:** `remove_checklist_item`, `remove_form_field`, `remove_form_rule`,
   `remove_agent_skill`, `remove_absence`, `remove_story_resource`, `remove_task_alert`,
   `update_description`, `replace_note` e `replace_lesson_text`. `close_sprint` e `cancel_sprint`
   encerram uma sprint e não se desfazem; `reopen_story` tira uma história de concluída.
 - **Contas a pagar:** `create_bill`, `update_bill`, `set_bill_status` e `archive_bill` só mantêm o
-  registro das contas (valor, vencimento, pago ou pendente). Nenhuma ferramenta faz pagamento,
-  transfere dinheiro ou acessa banco.
+  registro das contas (valor, vencimento, pago ou pendente). Nos formulários, `register_payments` e
+  `undo_payments` marcam e desmarcam uma parcela como paga, e `match_bank_statement` lê o extrato OFX
+  que você fornecer, sem gravá-lo. Nenhuma ferramenta faz pagamento, transfere dinheiro ou acessa
+  banco.
 - **Pessoas e acesso:** `set_squad_member` e `remove_squad_member` mudam quem está numa squad, e
-  `assign_task` muda os responsáveis de uma tarefa. Nenhuma ferramenta convida pessoas para o espaço
-  nem muda papéis ou permissões. `create_agent`, `update_agent`, `add_agent_skill` e
-  `update_agent_skill` criam e editam agentes de IA do espaço.
+  `assign_task` muda os responsáveis de uma tarefa. `set_form_response_readers` e
+  `set_form_response_editors` mudam quem vê e quem edita as respostas de um formulário.
+  Nenhuma ferramenta convida pessoas para o espaço nem muda o papel delas. `create_agent`,
+  `update_agent`, `add_agent_skill` e `update_agent_skill` criam e editam agentes de IA do espaço.
 
 As demais criam, editam ou leem tarefas, quadros, planejamento ágil, formulários, páginas, cursos,
 favoritos e contas. As ações marcadas como destrutivas, entre elas enviar e-mail, publicar o site,
